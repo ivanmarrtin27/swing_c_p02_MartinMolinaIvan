@@ -1,3 +1,17 @@
+/**
+* Proyecto: swing_c_p02_MartinMolinaIvan
+* Paquete: swing_c_p02_MartinMolinaIvan
+* Archivo: PanelDatosCliente.java
+* Autor/a: Iván Martín Molina
+* Fecha: 29 nov 2026 11:05:53
+*
+* Descripción:
+* Panel del formulario con los datos personales del cliente:
+* nombre, apellidos, DNI y teléfono.
+*
+* Licencia:
+* Uso académico. Proyecto de Interfaces (DAM).
+*/
 package swing_c_p02_MartinMolinaIvan;
 
 import java.awt.GridBagConstraints;
@@ -16,11 +30,6 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 import javax.swing.text.MaskFormatter;
 
-/**
- * Panel con los datos personales del cliente.
- *
- * @author Iván Martín Molina
- */
 public class PanelDatosCliente extends JPanel {
 
 	private static final long serialVersionUID = 1L;
@@ -30,9 +39,6 @@ public class PanelDatosCliente extends JPanel {
 	private JTextField txtDni;
 	private JFormattedTextField txtTelefono;
 
-	/**
-	 * Construye el panel de datos del cliente.
-	 */
 	public PanelDatosCliente() {
 		setLayout(new GridBagLayout());
 		setBorder(BorderFactory.createCompoundBorder(
@@ -60,14 +66,6 @@ public class PanelDatosCliente extends JPanel {
 		txtTelefono.setToolTipText("Exactamente 9 dígitos.");
 	}
 
-	/**
-	 * Anade una etiqueta y un campo con mnemonic y validacion al perder el foco.
-	 *
-	 * @param texto texto de la etiqueta
-	 * @param atajo mnemonic
-	 * @param campo campo asociado
-	 * @param fila  fila del GridBag
-	 */
 	private void agregarCampo(String texto, char atajo, final JTextField campo, int fila) {
 		JLabel etiqueta = new JLabel(texto);
 		etiqueta.setDisplayedMnemonic(atajo);
@@ -98,12 +96,6 @@ public class PanelDatosCliente extends JPanel {
 		});
 	}
 
-	/**
-	 * Valida el campo concreto y marca el borde.
-	 *
-	 * @param campo campo a validar
-	 * @return true si es correcto
-	 */
 	private boolean validarCampo(JTextField campo) {
 		if (campo == txtTelefono) {
 			return ValidadorCampos.validarTelefono(campo);
@@ -114,11 +106,6 @@ public class PanelDatosCliente extends JPanel {
 		return ValidadorCampos.validarNoVacio(campo);
 	}
 
-	/**
-	 * Valida todos los campos del cliente.
-	 *
-	 * @return true si todos son correctos
-	 */
 	public boolean validarTodo() {
 		boolean okNombre = ValidadorCampos.validarNoVacio(txtNombre);
 		boolean okApellidos = ValidadorCampos.validarNoVacio(txtApellidos);
@@ -127,11 +114,6 @@ public class PanelDatosCliente extends JPanel {
 		return okNombre && okApellidos && okDni && okTelefono;
 	}
 
-	/**
-	 * Devuelve un mensaje concreto del primer error encontrado.
-	 *
-	 * @return mensaje de error o cadena vacia
-	 */
 	public String mensajeError() {
 		if (!ValidadorCampos.validarNoVacio(txtNombre)) {
 			return "El nombre no puede estar vacío.";
@@ -148,11 +130,6 @@ public class PanelDatosCliente extends JPanel {
 		return "";
 	}
 
-	/**
-	 * Rellena el modelo con los datos del panel.
-	 *
-	 * @param modelo modelo de reserva
-	 */
 	public void rellenarModelo(ModeloReserva modelo) {
 		modelo.setNombre(txtNombre.getText().trim());
 		modelo.setApellidos(txtApellidos.getText().trim());
@@ -160,9 +137,6 @@ public class PanelDatosCliente extends JPanel {
 		modelo.setTelefono(txtTelefono.getText().trim().replace("_", ""));
 	}
 
-	/**
-	 * Limpia todos los campos y restaura bordes.
-	 */
 	public void limpiar() {
 		txtNombre.setText("");
 		txtApellidos.setText("");
@@ -175,18 +149,10 @@ public class PanelDatosCliente extends JPanel {
 		ValidadorCampos.bordeNeutro(txtTelefono);
 	}
 
-	/**
-	 * Coloca el foco en el campo nombre.
-	 */
 	public void enfocarNombre() {
 		txtNombre.requestFocusInWindow();
 	}
 
-	/**
-	 * Crea el campo de telefono con mascara de 9 digitos.
-	 *
-	 * @return campo formateado
-	 */
 	private JFormattedTextField crearTelefono() {
 		try {
 			MaskFormatter mascara = new MaskFormatter("#########");

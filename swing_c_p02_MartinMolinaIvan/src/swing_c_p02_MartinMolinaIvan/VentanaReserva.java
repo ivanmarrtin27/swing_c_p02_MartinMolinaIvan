@@ -1,3 +1,17 @@
+/**
+* Proyecto: swing_c_p02_MartinMolinaIvan
+* Paquete: swing_c_p02_MartinMolinaIvan
+* Archivo: VentanaReserva.java
+* Autor/a: Iván Martín Molina
+* Fecha: 30 nov 2026 10:12:44
+*
+* Descripción:
+* Diálogo modal de alta de reserva. Une cabecera, formularios
+* y resumen, y controla la validación al guardar.
+*
+* Licencia:
+* Uso académico. Proyecto de Interfaces (DAM).
+*/
 package swing_c_p02_MartinMolinaIvan;
 
 import java.awt.BorderLayout;
@@ -20,11 +34,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 
-/**
- * Dialogo modal de alta de reserva.
- *
- * @author Iván Martín Molina
- */
 public class VentanaReserva extends JDialog {
 
 	private static final long serialVersionUID = 1L;
@@ -36,11 +45,6 @@ public class VentanaReserva extends JDialog {
 	private ModeloReserva modelo;
 	private JButton btnGuardar;
 
-	/**
-	 * Construye el dialogo de reserva asociado a la ventana padre.
-	 *
-	 * @param propietario ventana principal
-	 */
 	public VentanaReserva(Frame propietario) {
 		super(propietario, "Alta de reserva - Gestión Hotel Mar de Almería - Iván Martín Molina", true);
 
@@ -65,9 +69,6 @@ public class VentanaReserva extends JDialog {
 		getRootPane().setDefaultButton(btnGuardar);
 	}
 
-	/**
-	 * Monta los paneles y botones del dialogo.
-	 */
 	private void construirInterfaz() {
 		JPanel contenido = new JPanel(new BorderLayout(8, 8));
 		contenido.setBorder(new EmptyBorder(8, 8, 8, 8));
@@ -95,11 +96,6 @@ public class VentanaReserva extends JDialog {
 		setContentPane(contenido);
 	}
 
-	/**
-	 * Crea la barra de botones Imprimir, Nuevo y Guardar.
-	 *
-	 * @return panel de botones
-	 */
 	private JPanel crearPanelBotones() {
 		JPanel panel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 8));
 
@@ -140,9 +136,6 @@ public class VentanaReserva extends JDialog {
 		return panel;
 	}
 
-	/**
-	 * Valida, rellena el modelo e imprime en el resumen.
-	 */
 	private void accionImprimir() {
 		if (!validarFormulario()) {
 			return;
@@ -151,9 +144,6 @@ public class VentanaReserva extends JDialog {
 		panelResumen.imprimir(modelo);
 	}
 
-	/**
-	 * Limpia el formulario y desactiva ninos.
-	 */
 	private void accionNuevo() {
 		panelCliente.limpiar();
 		panelReserva.limpiar();
@@ -163,9 +153,6 @@ public class VentanaReserva extends JDialog {
 		panelCliente.enfocarNombre();
 	}
 
-	/**
-	 * Valida y muestra confirmacion de guardado.
-	 */
 	private void accionGuardar() {
 		if (!validarFormulario()) {
 			return;
@@ -178,11 +165,6 @@ public class VentanaReserva extends JDialog {
 				JOptionPane.INFORMATION_MESSAGE);
 	}
 
-	/**
-	 * Valida cliente y reserva mostrando el primer error concreto.
-	 *
-	 * @return true si todo es correcto
-	 */
 	private boolean validarFormulario() {
 		if (!panelCliente.validarTodo()) {
 			JOptionPane.showMessageDialog(this,
@@ -201,9 +183,6 @@ public class VentanaReserva extends JDialog {
 		return true;
 	}
 
-	/**
-	 * Copia los datos de los paneles al modelo.
-	 */
 	private void actualizarModelo() {
 		panelCliente.rellenarModelo(modelo);
 		panelReserva.rellenarModelo(modelo);

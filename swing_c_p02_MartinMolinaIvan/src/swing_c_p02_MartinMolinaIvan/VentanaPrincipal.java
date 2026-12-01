@@ -1,3 +1,17 @@
+/**
+* Proyecto: swing_c_p02_MartinMolinaIvan
+* Paquete: swing_c_p02_MartinMolinaIvan
+* Archivo: VentanaPrincipal.java
+* Autor/a: Iván Martín Molina
+* Fecha: 30 nov 2026 13:37:58
+*
+* Descripción:
+* Ventana principal de la aplicación con menú y botones
+* para alta y baja de reservas del hotel.
+*
+* Licencia:
+* Uso académico. Proyecto de Interfaces (DAM).
+*/
 package swing_c_p02_MartinMolinaIvan;
 
 import java.awt.BorderLayout;
@@ -20,11 +34,6 @@ import javax.swing.KeyStroke;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 
-/**
- * Ventana principal de la aplicación.
- *
- * @author Iván Martín Molina
- */
 public class VentanaPrincipal extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -32,7 +41,6 @@ public class VentanaPrincipal extends JFrame {
 	private JButton btnAlta;
 	private JButton btnBaja;
 
-	/** Crea y muestra la ventana principal. */
 	public VentanaPrincipal() {
 		super("Gestión Hotel Mar de Almería - Iván Martín Molina");
 
@@ -49,7 +57,6 @@ public class VentanaPrincipal extends JFrame {
 		setVisible(true);
 	}
 
-	/** Barra de menús Archivo, Registro y Ayuda. */
 	private void crearMenu() {
 		JMenuBar barra = new JMenuBar();
 
@@ -141,7 +148,6 @@ public class VentanaPrincipal extends JFrame {
 		setJMenuBar(barra);
 	}
 
-	/** Panel central con Alta y Baja. */
 	private void crearContenido() {
 		JPanel contenido = new JPanel(new BorderLayout());
 		contenido.setBorder(new EmptyBorder(20, 30, 20, 30));
@@ -177,13 +183,11 @@ public class VentanaPrincipal extends JFrame {
 		setContentPane(contenido);
 	}
 
-	/** Abre el diálogo de alta. */
 	private void abrirAlta() {
 		VentanaReserva dialogo = new VentanaReserva(this);
 		dialogo.setVisible(true);
 	}
 
-	/** Abre el selector de archivos. */
 	private void abrirArchivo() {
 		JFileChooser selector = new JFileChooser();
 		int resultado = selector.showOpenDialog(this);
@@ -195,7 +199,6 @@ public class VentanaPrincipal extends JFrame {
 		}
 	}
 
-	/** Abre el diálogo para guardar. */
 	private void guardarArchivo() {
 		JFileChooser selector = new JFileChooser();
 		int resultado = selector.showSaveDialog(this);
@@ -207,7 +210,6 @@ public class VentanaPrincipal extends JFrame {
 		}
 	}
 
-	/** Mensaje de opción no desarrollada. */
 	private void mostrarNoDesarrollada() {
 		JOptionPane.showMessageDialog(this,
 				"Opción no desarrollada.",
@@ -215,7 +217,6 @@ public class VentanaPrincipal extends JFrame {
 				JOptionPane.INFORMATION_MESSAGE);
 	}
 
-	/** Muestra el diálogo Acerca de. */
 	private void mostrarAcercaDe() {
 		JOptionPane.showMessageDialog(this,
 				"Gestión Hotel Mar de Almería - Iván Martín Molina\n"

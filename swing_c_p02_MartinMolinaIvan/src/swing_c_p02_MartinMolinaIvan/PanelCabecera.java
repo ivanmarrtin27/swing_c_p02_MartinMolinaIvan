@@ -1,3 +1,17 @@
+/**
+* Proyecto: swing_c_p02_MartinMolinaIvan
+* Paquete: swing_c_p02_MartinMolinaIvan
+* Archivo: PanelCabecera.java
+* Autor/a: Iván Martín Molina
+* Fecha: 29 nov 2026 09:41:27
+*
+* Descripción:
+* Cabecera visual de la reserva con logo, título del hotel
+* y subtítulo de alta.
+*
+* Licencia:
+* Uso académico. Proyecto de Interfaces (DAM).
+*/
 package swing_c_p02_MartinMolinaIvan;
 
 import java.awt.BorderLayout;
@@ -12,18 +26,10 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
-/**
- * Cabecera del diálogo de reserva (logo + título).
- *
- * @author Iván Martín Molina
- */
 public class PanelCabecera extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 
-	/**
-	 * Construye la cabecera.
-	 */
 	public PanelCabecera() {
 		setLayout(new BorderLayout(10, 5));
 		setBackground(new Color(15, 55, 95));

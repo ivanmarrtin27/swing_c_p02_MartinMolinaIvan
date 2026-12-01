@@ -1,3 +1,17 @@
+/**
+* Proyecto: swing_c_p02_MartinMolinaIvan
+* Paquete: swing_c_p02_MartinMolinaIvan
+* Archivo: PanelResumen.java
+* Autor/a: Iván Martín Molina
+* Fecha: 29 nov 2026 16:48:06
+*
+* Descripción:
+* Panel de resumen con pestañas para consultar los datos
+* del cliente y de la reserva antes de guardar.
+*
+* Licencia:
+* Uso académico. Proyecto de Interfaces (DAM).
+*/
 package swing_c_p02_MartinMolinaIvan;
 
 import java.awt.BorderLayout;
@@ -11,11 +25,6 @@ import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 
-/**
- * Panel de resumen con pestanas Cliente y Reserva.
- *
- * @author Iván Martín Molina
- */
 public class PanelResumen extends JPanel {
 
 	private static final long serialVersionUID = 1L;
@@ -24,9 +33,6 @@ public class PanelResumen extends JPanel {
 	private JTextArea areaCliente;
 	private JTextArea areaReserva;
 
-	/**
-	 * Construye el panel de resumen.
-	 */
 	public PanelResumen() {
 		setLayout(new BorderLayout());
 		setBorder(BorderFactory.createCompoundBorder(
@@ -49,11 +55,6 @@ public class PanelResumen extends JPanel {
 		add(pestanas, BorderLayout.CENTER);
 	}
 
-	/**
-	 * Crea un area de texto de solo lectura.
-	 *
-	 * @return area configurada
-	 */
 	private JTextArea crearArea() {
 		JTextArea area = new JTextArea(8, 40);
 		area.setEditable(false);
@@ -64,11 +65,6 @@ public class PanelResumen extends JPanel {
 		return area;
 	}
 
-	/**
-	 * Rellena las pestanas con los datos del modelo.
-	 *
-	 * @param modelo modelo de reserva
-	 */
 	public void imprimir(ModeloReserva modelo) {
 		StringBuilder cliente = new StringBuilder();
 		cliente.append("DATOS DEL CLIENTE\n");
@@ -99,9 +95,6 @@ public class PanelResumen extends JPanel {
 		pestanas.setSelectedIndex(0);
 	}
 
-	/**
-	 * Limpia el contenido de las pestanas.
-	 */
 	public void limpiar() {
 		areaCliente.setText("");
 		areaReserva.setText("");

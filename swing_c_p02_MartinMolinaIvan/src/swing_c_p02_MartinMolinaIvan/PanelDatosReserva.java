@@ -1,3 +1,17 @@
+/**
+* Proyecto: swing_c_p02_MartinMolinaIvan
+* Paquete: swing_c_p02_MartinMolinaIvan
+* Archivo: PanelDatosReserva.java
+* Autor/a: Iván Martín Molina
+* Fecha: 29 nov 2026 14:22:19
+*
+* Descripción:
+* Panel del formulario de la reserva: tipo de habitación,
+* fechas, noches, niños, extras y preferencia de planta.
+*
+* Licencia:
+* Uso académico. Proyecto de Interfaces (DAM).
+*/
 package swing_c_p02_MartinMolinaIvan;
 
 import java.awt.BorderLayout;
@@ -32,11 +46,6 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.text.MaskFormatter;
 
-/**
- * Panel con los datos de la reserva: habitacion, fechas, ninos e importe.
- *
- * @author Iván Martín Molina
- */
 public class PanelDatosReserva extends JPanel {
 
 	private static final long serialVersionUID = 1L;
@@ -57,9 +66,6 @@ public class PanelDatosReserva extends JPanel {
 	private JLabel lblImgDoble;
 	private JLabel lblImgSuite;
 
-	/**
-	 * Construye el panel de datos de la reserva.
-	 */
 	public PanelDatosReserva() {
 		setLayout(new BorderLayout(8, 8));
 		setBorder(BorderFactory.createCompoundBorder(
@@ -79,11 +85,6 @@ public class PanelDatosReserva extends JPanel {
 		resaltarImagen();
 	}
 
-	/**
-	 * Crea el formulario principal de la reserva.
-	 *
-	 * @return panel del formulario
-	 */
 	private JPanel crearPanelFormulario() {
 		JPanel panel = new JPanel(new GridBagLayout());
 		int fila = 0;
@@ -198,11 +199,6 @@ public class PanelDatosReserva extends JPanel {
 		return panel;
 	}
 
-	/**
-	 * Crea el panel con las tres fotos de habitacion.
-	 *
-	 * @return panel de imagenes
-	 */
 	private JPanel crearPanelImagenes() {
 		JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 8));
 		panel.setBorder(BorderFactory.createTitledBorder("Tipos de habitación"));
@@ -218,12 +214,6 @@ public class PanelDatosReserva extends JPanel {
 		return panel;
 	}
 
-	/**
-	 * Crea una etiqueta con la imagen de un tipo de habitacion.
-	 *
-	 * @param tipo tipo de habitacion
-	 * @return etiqueta con imagen
-	 */
 	private JLabel crearEtiquetaImagen(String tipo) {
 		ImageIcon icono = GeneradorRecursos.obtenerHabitacion(tipo);
 		JLabel etiqueta = new JLabel(tipo, icono, SwingConstants.CENTER);
@@ -234,15 +224,6 @@ public class PanelDatosReserva extends JPanel {
 		return etiqueta;
 	}
 
-	/**
-	 * Anade una fila etiqueta + componente al formulario.
-	 *
-	 * @param panel panel destino
-	 * @param texto texto etiqueta
-	 * @param atajo mnemonic (0 si no aplica)
-	 * @param campo componente
-	 * @param fila  fila
-	 */
 	private void agregarFila(JPanel panel, String texto, char atajo, java.awt.Component campo, int fila) {
 		JLabel etiqueta = new JLabel(texto);
 		if (atajo != 0 && campo instanceof javax.swing.JComponent) {
@@ -266,9 +247,6 @@ public class PanelDatosReserva extends JPanel {
 		panel.add(campo, cCampo);
 	}
 
-	/**
-	 * Registra listeners de cambio y validacion.
-	 */
 	private void registrarListeners() {
 		txtEntrada.addFocusListener(new FocusAdapter() {
 			@Override
@@ -337,10 +315,7 @@ public class PanelDatosReserva extends JPanel {
 			}
 		});
 	}
-
-	/**
-	 * Recalcula el numero de noches a partir de las fechas.
-	 */
+	
 	private void actualizarNoches() {
 		int noches = ValidadorCampos.calcularNoches(txtEntrada.getText(), txtSalida.getText());
 		if (noches > 0) {
@@ -350,9 +325,6 @@ public class PanelDatosReserva extends JPanel {
 		}
 	}
 
-	/**
-	 * Actualiza el texto de extras segun la edad.
-	 */
 	private void actualizarExtras() {
 		if (chkNinos.isSelected()) {
 			int edad = ((Number) spnEdad.getValue()).intValue();
@@ -363,18 +335,12 @@ public class PanelDatosReserva extends JPanel {
 		}
 	}
 
-	/**
-	 * Recalcula e muestra el importe total.
-	 */
 	private void actualizarImporte() {
 		ModeloReserva tmp = construirModeloTemporal();
 		double importe = tmp.calcularImporte();
 		lblImporte.setText(String.format("Importe: %.2f €", importe));
 	}
 
-	/**
-	 * Resalta la imagen correspondiente al tipo seleccionado.
-	 */
 	private void resaltarImagen() {
 		String tipo = (String) cmbTipo.getSelectedItem();
 		marcarSeleccion(lblImgSimple, "Simple".equals(tipo));
@@ -382,12 +348,6 @@ public class PanelDatosReserva extends JPanel {
 		marcarSeleccion(lblImgSuite, "Suite".equals(tipo));
 	}
 
-	/**
-	 * Aplica borde de seleccion a una imagen.
-	 *
-	 * @param etiqueta etiqueta imagen
-	 * @param sel      true si esta seleccionada
-	 */
 	private void marcarSeleccion(JLabel etiqueta, boolean sel) {
 		if (sel) {
 			etiqueta.setBorder(BorderFactory.createLineBorder(new Color(0, 100, 180), 3));
@@ -396,25 +356,13 @@ public class PanelDatosReserva extends JPanel {
 		}
 	}
 
-	/**
-	 * Activa o desactiva un contenedor y sus hijos.
-	 *
-	 * @param panel  panel
-	 * @param activo estado
-	 */
 	private void establecerEnabledRecursivo(JPanel panel, boolean activo) {
 		panel.setEnabled(activo);
 		for (java.awt.Component c : panel.getComponents()) {
 			c.setEnabled(activo);
 		}
 	}
-
-	/**
-	 * Crea un campo de fecha con mascara dd/MM/yyyy.
-	 *
-	 * @param valorInicial valor inicial
-	 * @return campo formateado
-	 */
+	
 	private JFormattedTextField crearFecha(String valorInicial) {
 		try {
 			MaskFormatter mascara = new MaskFormatter("##/##/####");
@@ -430,12 +378,7 @@ public class PanelDatosReserva extends JPanel {
 			return campo;
 		}
 	}
-
-	/**
-	 * Construye un modelo temporal con los valores actuales del panel.
-	 *
-	 * @return modelo temporal
-	 */
+	
 	private ModeloReserva construirModeloTemporal() {
 		ModeloReserva modelo = new ModeloReserva();
 		modelo.setTipoHabitacion((String) cmbTipo.getSelectedItem());
@@ -453,11 +396,6 @@ public class PanelDatosReserva extends JPanel {
 		return modelo;
 	}
 
-	/**
-	 * Valida todos los campos de la reserva.
-	 *
-	 * @return true si todo es correcto
-	 */
 	public boolean validarTodo() {
 		boolean okEntrada = ValidadorCampos.validarFechaEntrada(txtEntrada);
 		boolean okSalida = ValidadorCampos.validarFechaSalida(txtSalida, txtEntrada);
@@ -469,11 +407,6 @@ public class PanelDatosReserva extends JPanel {
 		return okEntrada && okSalida && okHab && okEdad;
 	}
 
-	/**
-	 * Devuelve un mensaje concreto del primer error.
-	 *
-	 * @return mensaje de error o cadena vacia
-	 */
 	public String mensajeError() {
 		if (!ValidadorCampos.validarFechaEntrada(txtEntrada)) {
 			return "La fecha de entrada debe ser hoy o posterior (formato dd/MM/yyyy).";
@@ -490,11 +423,6 @@ public class PanelDatosReserva extends JPanel {
 		return "";
 	}
 
-	/**
-	 * Rellena el modelo con los datos del panel.
-	 *
-	 * @param modelo modelo destino
-	 */
 	public void rellenarModelo(ModeloReserva modelo) {
 		ModeloReserva tmp = construirModeloTemporal();
 		modelo.setTipoHabitacion(tmp.getTipoHabitacion());
@@ -509,9 +437,6 @@ public class PanelDatosReserva extends JPanel {
 		modelo.calcularImporte();
 	}
 
-	/**
-	 * Restaura valores por defecto del panel.
-	 */
 	public void limpiar() {
 		cmbTipo.setSelectedIndex(0);
 		txtEntrada.setText(ValidadorCampos.fechaHoy());
@@ -531,9 +456,6 @@ public class PanelDatosReserva extends JPanel {
 		resaltarImagen();
 	}
 
-	/**
-	 * Desactiva la opcion de ninos (usado al pulsar Nuevo).
-	 */
 	public void desactivarNinos() {
 		chkNinos.setSelected(false);
 		establecerEnabledRecursivo(panelExtras, false);

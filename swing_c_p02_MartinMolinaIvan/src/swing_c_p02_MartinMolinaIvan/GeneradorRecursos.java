@@ -1,3 +1,17 @@
+/**
+* Proyecto: swing_c_p02_MartinMolinaIvan
+* Paquete: swing_c_p02_MartinMolinaIvan
+* Archivo: GeneradorRecursos.java
+* Autor/a: Iván Martín Molina
+* Fecha: 28 nov 2026 15:56:31
+*
+* Descripción:
+* Carga el logo e iconos desde la carpeta de recursos; si no
+* existen, los dibuja por código como alternativa.
+*
+* Licencia:
+* Uso académico. Proyecto de Interfaces (DAM).
+*/
 package swing_c_p02_MartinMolinaIvan;
 
 import java.awt.BasicStroke;
@@ -10,22 +24,11 @@ import java.net.URL;
 
 import javax.swing.ImageIcon;
 
-/**
- * Carga los PNG de la carpeta recursos. Si falta alguno,
- * lo dibuja con BufferedImage para que no falle la app.
- *
- * @author Iván Martín Molina
- */
 public class GeneradorRecursos {
 
 	private GeneradorRecursos() {
 	}
 
-	/**
-	 * Logo del instituto / hotel.
-	 *
-	 * @return icono del logo
-	 */
 	public static ImageIcon obtenerLogo() {
 		ImageIcon icono = cargar("/recursos/logo.png");
 		if (icono != null) {
@@ -34,12 +37,6 @@ public class GeneradorRecursos {
 		return new ImageIcon(dibujarLogo(64, 64));
 	}
 
-	/**
-	 * Icono de botón (nuevo, eliminar, guardar, imprimir).
-	 *
-	 * @param nombre nombre del icono
-	 * @return icono
-	 */
 	public static ImageIcon obtenerIcono(String nombre) {
 		String ruta = "/recursos/" + nombre + ".png";
 		ImageIcon icono = cargar(ruta);
@@ -49,12 +46,6 @@ public class GeneradorRecursos {
 		return new ImageIcon(dibujarIconoAccion(nombre, 24, 24));
 	}
 
-	/**
-	 * Imagen de habitación (Simple, Doble o Suite).
-	 *
-	 * @param tipo tipo de habitación
-	 * @return imagen
-	 */
 	public static ImageIcon obtenerHabitacion(String tipo) {
 		String clave = tipo == null ? "simple" : tipo.toLowerCase();
 		ImageIcon icono = cargar("/recursos/hab_" + clave + ".png");
@@ -64,12 +55,6 @@ public class GeneradorRecursos {
 		return new ImageIcon(dibujarHabitacion(tipo, 180, 120));
 	}
 
-	/**
-	 * Intenta cargar un PNG del classpath.
-	 *
-	 * @param ruta ruta del recurso
-	 * @return ImageIcon o null
-	 */
 	private static ImageIcon cargar(String ruta) {
 		URL url = GeneradorRecursos.class.getResource(ruta);
 		if (url != null) {
@@ -78,7 +63,6 @@ public class GeneradorRecursos {
 		return null;
 	}
 
-	/** Dibujo de respaldo del logo. */
 	private static BufferedImage dibujarLogo(int ancho, int alto) {
 		BufferedImage imagen = new BufferedImage(ancho, alto, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g = imagen.createGraphics();
@@ -96,7 +80,6 @@ public class GeneradorRecursos {
 		return imagen;
 	}
 
-	/** Dibujo de respaldo de un icono de acción. */
 	private static BufferedImage dibujarIconoAccion(String nombre, int ancho, int alto) {
 		BufferedImage imagen = new BufferedImage(ancho, alto, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g = imagen.createGraphics();
@@ -141,7 +124,6 @@ public class GeneradorRecursos {
 		return imagen;
 	}
 
-	/** Dibujo de respaldo de habitación (rectángulos + texto). */
 	private static BufferedImage dibujarHabitacion(String tipo, int ancho, int alto) {
 		BufferedImage imagen = new BufferedImage(ancho, alto, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g = imagen.createGraphics();

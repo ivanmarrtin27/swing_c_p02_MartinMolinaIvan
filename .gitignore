@@ -1,0 +1,16 @@
+# Cursor / IDE agent
+.cursor/
+
+# Compiled classes (Eclipse bin + loose .class)
+bin/
+*.class
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Java / build leftovers
+*.log
+*.tmp
+*~

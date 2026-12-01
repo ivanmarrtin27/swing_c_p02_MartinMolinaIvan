@@ -1,0 +1,16 @@
+Práctica Swing P02 – Gestión Hotel Mar de Almería - Iván Martín Molina
+
+Autor: Iván Martín Molina
+Fecha: 1/12/2026
+
+App de escritorio en Java Swing para dar de alta reservas.
+La ventana principal abre un diálogo modal con los datos del cliente
+y de la estancia. Se validan los campos, se calculan las noches y el
+importe, y se puede volcar un resumen a las pestañas.
+
+Como componente extra uso un JSlider de preferencia de planta (1-5)
+con ChangeListener que actualiza la etiqueta al moverlo.
+
+Los PNG están en swing_c_p02_MartinMolinaIvan/src/recursos (logo del instituto, iconos
+de botones y fotos de habitaciones). Si falta alguno, GeneradorRecursos
+lo dibuja al vuelo para que no casque.
